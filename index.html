@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RF Training - Personal Trainer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; color: #222; background: #f9f9f9; }
+ 
+  /* NAV */
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: #1a1a2e; }
+  nav .logo { font-size: 22px; font-weight: bold; color: #fff; }
+  nav .links { display: flex; gap: 24px; }
+  nav .links a { color: #ccc; font-size: 14px; text-decoration: none; }
+  nav .links a:hover { color: #fff; }
+ 
+  /* HERO */
+ .hero { 
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('pexels-styves-exantus-7162424-13318591.jpg');
+  background-size: cover;
+  background-position: center;
+  color: #fff; 
+  padding: 80px 40px; 
+  text-align: center;}
+  .hero h1 { font-size: 42px; font-weight: bold; margin-bottom: 16px; line-height: 1.3; }
+  .hero p { font-size: 18px; color: #aaa; margin-bottom: 32px; }
+  .btn { display: inline-block; background: #e94f37; color: #fff; padding: 14px 32px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; border: none; text-decoration: none; }
+  .btn:hover { background: #c43628; }
+ 
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 48px 40px; max-width: 800px; margin: 0 auto; }
+  .stat { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 24px; text-align: center; }
+  .stat .num { font-size: 32px; font-weight: bold; color: #e94f37; }
+  .stat .label { font-size: 13px; color: #888; margin-top: 6px; }
+ 
+  /* SEÇÕES */
+  section { padding: 48px 40px; max-width: 900px; margin: 0 auto; }
+  h2 { font-size: 26px; font-weight: bold; margin-bottom: 28px; color: #1a1a2e; }
+ 
+  /* CARDS DE SERVIÇOS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 24px 20px; }
+  .card .icon { font-size: 28px; margin-bottom: 12px; }
+  .card h3 { font-size: 16px; font-weight: bold; margin-bottom: 8px; }
+  .card p { font-size: 13px; color: #666; line-height: 1.6; }
+ 
+  /* DEPOIMENTOS */
+  .depo { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+  .depo .stars { color: #e94f37; font-size: 16px; margin-bottom: 8px; }
+  .depo .texto { font-size: 14px; color: #444; line-height: 1.6; font-style: italic; }
+  .depo .nome { font-size: 13px; font-weight: bold; margin-top: 10px; color: #888; }
+ 
+  /* CONTATO */
+  .contato { background: #1a1a2e; color: #fff; border-radius: 16px; padding: 48px 40px; text-align: center; }
+  .contato h2 { color: #fff; }
+  .contato p { font-size: 15px; color: #aaa; margin-bottom: 24px; }
+  .contato-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .tag { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 24px; padding: 10px 20px; font-size: 14px; color: #fff; }
+ 
+  /* FOOTER */
+  footer { text-align: center; padding: 28px; font-size: 13px; color: #aaa; }
+</style>
+</head>
+<body>
+ 
+<!-- NAVEGAÇÃO -->
+<nav>
+  <div class="logo">RF Training</div>
+  <div class="links">
+    <a href="#servicos">Serviços</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#contato">Contato</a>
+  </div>
+</nav>
+ 
+<!-- HERO -->
+<div class="hero">
+  <h1>Transforme seu corpo.<br>Transforme sua vida.</h1>
+  <p>Treinos personalizados para todos os níveis, do iniciante ao avançado.</p>
+  <a href="#contato" class="btn">Agendar uma aula grátis</a>
+</div>
+ 
+<!-- ESTATÍSTICAS -->
+<div class="stats">
+  <div class="stat">
+    <div class="num">+200</div>
+    <div class="label">Alunos atendidos</div>
+  </div>
+  <div class="stat">
+    <div class="num">5 anos</div>
+    <div class="label">De experiência</div>
+  </div>
+  <div class="stat">
+    <div class="num">98%</div>
+    <div class="label">Satisfação</div>
+  </div>
+</div>
+ 
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <h2>O que eu ofereço</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🏋️</div>
+      <h3>Musculação</h3>
+      <p>Ganho de massa muscular com treinos periodizados e seguros.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏃</div>
+      <h3>Emagrecimento</h3>
+      <p>Protocolo de treino e orientação nutricional para perda de gordura.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧘</div>
+      <h3>Reabilitação</h3>
+      <p>Exercícios terapêuticos para quem tem limitações físicas.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>Treino online</h3>
+      <p>Planilha de treino e acompanhamento pelo WhatsApp.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- DEPOIMENTOS -->
+<section id="resultados">
+  <h2>O que os alunos dizem</h2>
+  <div class="depo">
+    <div class="stars">★★★★★</div>
+    <div class="texto">"Perdi 12kg em 4 meses. O Rodrigo monta um treino que se encaixa na sua rotina, sem desculpa para faltar."</div>
+    <div class="nome">— Ana Paula, 32 anos</div>
+  </div>
+  <div class="depo">
+    <div class="stars">★★★★★</div>
+    <div class="texto">"Tinha medo de academia, nunca tinha treinado. Hoje sou outro. Recomendo demais!"</div>
+    <div class="nome">— Carlos M., 45 anos</div>
+  </div>
+  <div class="depo">
+    <div class="stars">★★★★★</div>
+    <div class="texto">"Resultado em 2 meses que eu não tive em 2 anos treinando sozinho. Vale cada centavo."</div>
+    <div class="nome">— Lucas F., 27 anos</div>
+  </div>
+</section>
+ 
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato">
+    <h2>Vamos começar?</h2>
+    <p>Primeira aula grátis e sem compromisso.<br>Me chama no WhatsApp ou Instagram.</p>
+    <div class="contato-links">
+      <span class="tag">📱 (21) 99999-0000</span>
+      <span class="tag">📸 @rftraining</span>
+      <span class="tag">📍 Maricá, RJ</span>
+    </div>
+  </div>
+</section>
+ 
+<footer>© 2025 RF Training — Todos os direitos reservados</footer>
+ 
+</body>
+</html>
