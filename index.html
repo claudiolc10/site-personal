@@ -60,11 +60,55 @@
  
   /* FOOTER */
   footer { text-align: center; padding: 28px; font-size: 13px; color: #aaa; }
+  /*ANIMAÇÕES */
+.reveal {
+  opacity : 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6 ease;
+}
+.reveal.ativo{ 
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/*hover nos cards*/
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+/*NAV FIXA COM EFEITO*/
+nav { 
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: box-shadow 0.3s ease;
+}
+nav.scrolled {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/*animação do botão laranja*/
+.btn {
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(233,79,55,0.5);
+}
+/* links do nav levantando*/
+nav .links a {
+  transition: color 0.3s ease;
+  display: inline-block
+} 
+nav .links a:hover {
+  color: #fff;
+  transform: translateY(-3px);
+}
 </style>
-</head>
-<body>
- 
-<!-- NAVEGAÇÃO -->
 <nav>
   <div class="logo">RF Training</div>
   <div class="links">
@@ -82,7 +126,7 @@
 </div>
  
 <!-- ESTATÍSTICAS -->
-<div class="stats">
+<div class="stats reveal">
   <div class="stat">
     <div class="num">+200</div>
     <div class="label">Alunos atendidos</div>
@@ -98,7 +142,7 @@
 </div>
  
 <!-- SERVIÇOS -->
-<section id="servicos">
+<section id="servicos" class="reveal">
   <h2>O que eu ofereço</h2>
   <div class="cards">
     <div class="card">
@@ -125,7 +169,7 @@
 </section>
  
 <!-- DEPOIMENTOS -->
-<section id="resultados">
+<section id="resultados" class="reveal">
   <h2>O que os alunos dizem</h2>
   <div class="depo">
     <div class="stars">★★★★★</div>
@@ -145,19 +189,47 @@
 </section>
  
 <!-- CONTATO -->
-<section id="contato">
+<section id="contato" class="reveal">
   <div class="contato">
     <h2>Vamos começar?</h2>
     <p>Primeira aula grátis e sem compromisso.<br>Me chama no WhatsApp ou Instagram.</p>
     <div class="contato-links">
       <span class="tag">📱 (21) 99999-0000</span>
-      <span class="tag">📸 @rftraining</span>
+      <span class="tag">📸 @claudiolucas08</span>
       <span class="tag">📍 Maricá, RJ</span>
     </div>
   </div>
 </section>
  
 <footer>© 2025 RF Training — Todos os direitos reservados</footer>
+
+<script>
+  //Animação ao rolar
+  const elementos = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('ativo');
+      }
+      });
+       
+  }, { threshold: 0.5 });
+  elementos.forEach(el => observer.observe(el));
+  
+  //Nav com sombra ao rolar 
+  window.addEventListener('scroll', function() {
+  if (window.scrollY > 0) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+</script>
+
+
+
+
+
  
 </body>
 </html>
