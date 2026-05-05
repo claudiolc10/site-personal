@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Formulario de agendamento da RF Training para novos alunos.">
+<title>Agendamento | RF Training</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #10100f;
+    --bg-top: #171715;
+    --panel: #1a1a18;
+    --panel-2: #22221f;
+    --line: rgba(255,255,255,0.12);
+    --text: #f4f1e8;
+    --muted: #c5beaf;
+    --accent: #ff5a2c;
+    --accent-2: #d7ff64;
+    --success: #b8ff6a;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 38%, #0b0b0a 100%);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  a { color: inherit; }
+
+  .page {
+    width: min(100%, 1180px);
+    margin: 0 auto;
+    padding: 32px 24px 56px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .brand {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .brand::after {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-left: 8px;
+    border-radius: 50%;
+    background: var(--accent-2);
+  }
+
+  .back-link {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+
+  .back-link:hover {
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .hero-card,
+  .form-card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .hero-card {
+    padding: 34px;
+    position: sticky;
+    top: 24px;
+    overflow: hidden;
+  }
+
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(255,90,44,0.14), transparent 44%),
+      radial-gradient(circle at top right, rgba(215,255,100,0.14), transparent 32%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-2);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 0.98;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .hero-copy {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 46ch;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .points {
+    display: grid;
+    gap: 14px;
+    position: relative;
+  }
+
+  .point {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+  }
+
+  .point-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(255,90,44,0.12);
+    border: 1px solid rgba(255,90,44,0.28);
+    font-size: 20px;
+  }
+
+  .point strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+  }
+
+  .point span {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .form-card {
+    padding: 30px;
+  }
+
+  .form-card h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .form-card p {
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  form {
+    display: grid;
+    gap: 16px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .field {
+    display: grid;
+    gap: 8px;
+  }
+
+  .field.full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f1ede3;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+    color: #fff;
+    font: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  select {
+    appearance: none;
+    background:
+      linear-gradient(45deg, transparent 50%, #d9d2c2 50%),
+      linear-gradient(135deg, #d9d2c2 50%, transparent 50%),
+      rgba(255,255,255,0.04);
+    background-position:
+      calc(100% - 20px) calc(50% - 3px),
+      calc(100% - 14px) calc(50% - 3px),
+      0 0;
+    background-size: 6px 6px, 6px 6px, 100% 100%;
+    background-repeat: no-repeat;
+    padding-right: 42px;
+  }
+
+  select option {
+    background: #1a1a18;
+    color: #f4f1e8;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #9f9889;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: rgba(255,90,44,0.55);
+    box-shadow: 0 0 0 4px rgba(255,90,44,0.12);
+    transform: translateY(-1px);
+  }
+
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 15px 18px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, background 0.3s ease;
+  }
+
+  .submit:hover {
+    background: #ff764f;
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(255,90,44,0.32);
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .success {
+    display: none;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(184,255,106,0.28);
+    background: rgba(184,255,106,0.08);
+    color: var(--success);
+    font-size: 14px;
+  }
+
+  .success.show {
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-card {
+      position: static;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .page {
+      padding: 22px 16px 40px;
+    }
+
+    .topbar {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .hero-card,
+    .form-card {
+      padding: 22px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <a class="brand" href="index.html">RF Training</a>
+      <a class="back-link" href="index.html">Voltar para a pagina inicial</a>
+    </div>
+
+    <div class="layout">
+      <section class="hero-card">
+        <div class="eyebrow">Primeiro passo</div>
+        <h1>Vamos montar sua aula do jeito certo.</h1>
+        <p class="hero-copy">Preencha suas informacoes, conte seu objetivo e diga quando voce consegue treinar. Assim o atendimento ja comeca mais personalizado.</p>
+
+        <div class="points">
+          <div class="point">
+            <div class="point-icon">&#128170;</div>
+            <div>
+              <strong>Objetivo claro</strong>
+              <span>Hipertrofia, emagrecimento, condicionamento ou retorno aos treinos.</span>
+            </div>
+          </div>
+          <div class="point">
+            <div class="point-icon">&#128197;</div>
+            <div>
+              <strong>Disponibilidade</strong>
+              <span>Escolha o melhor dia e horario para sua primeira aula.</span>
+            </div>
+          </div>
+          <div class="point">
+            <div class="point-icon">&#128172;</div>
+            <div>
+              <strong>Atendimento mais rapido</strong>
+              <span>Com seus dados preenchidos, fica mais facil confirmar pelo WhatsApp.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <h2>Agendar aula</h2>
+        <p>Preencha o formulario abaixo e deixe seu primeiro atendimento encaminhado.</p>
+
+        <form id="agendamento-form">
+          <div class="grid">
+            <div class="field">
+              <label for="nome">Nome completo</label>
+              <input id="nome" name="nome" type="text" placeholder="Seu nome" required>
+            </div>
+
+            <div class="field">
+              <label for="whatsapp">WhatsApp</label>
+              <input id="whatsapp" name="whatsapp" type="tel" placeholder="(21) 99999-0000" required>
+            </div>
+
+            <div class="field">
+              <label for="idade">Idade</label>
+              <input id="idade" name="idade" type="number" min="12" max="99" placeholder="Ex: 27">
+            </div>
+
+            <div class="field">
+              <label for="objetivo">Objetivo principal</label>
+              <select id="objetivo" name="objetivo" required>
+                <option value="">Selecione</option>
+                <option>Ganhar massa muscular</option>
+                <option>Emagrecer e perder gordura</option>
+                <option>Definir o corpo</option>
+                <option>Ganhar forca</option>
+                <option>Melhorar condicionamento fisico</option>
+                <option>Melhorar mobilidade e postura</option>
+                <option>Retornar aos treinos com seguranca</option>
+                <option>Reabilitacao e prevencao</option>
+                <option>Acompanhamento para treino online</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="experiencia">Nivel de experiencia</label>
+              <select id="experiencia" name="experiencia" required>
+                <option value="">Selecione</option>
+                <option>Nunca treinei</option>
+                <option>Ja treinei, mas estou parado(a)</option>
+                <option>Treino ha pouco tempo</option>
+                <option>Ja treino com regularidade</option>
+                <option>Treino avancado</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="turno">Melhor turno</label>
+              <select id="turno" name="turno" required>
+                <option value="">Selecione</option>
+                <option>Bem cedo</option>
+                <option>Manha</option>
+                <option>Horario de almoco</option>
+                <option>Tarde</option>
+                <option>Fim de tarde</option>
+                <option>Noite</option>
+                <option>Tenho flexibilidade</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="dia">Melhor dia para agendar</label>
+              <input id="dia" name="dia" type="date" required>
+            </div>
+
+            <div class="field">
+              <label for="horario">Horario desejado</label>
+              <input id="horario" name="horario" type="time" required>
+            </div>
+
+            <div class="field full">
+              <label for="observacoes">Observacoes</label>
+              <textarea id="observacoes" name="observacoes" placeholder="Ex: lesao, restricao, meta, preferencia de treino..."></textarea>
+            </div>
+          </div>
+
+          <button class="submit" type="submit">Enviar pedido de agendamento</button>
+          <p class="note">Depois do envio, voce pode confirmar pelo WhatsApp para acelerar o retorno.</p>
+          <div class="success" id="success-message">Pedido enviado. Agora e so confirmar pelo WhatsApp e alinhar os detalhes da aula.</div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("agendamento-form");
+    const successMessage = document.getElementById("success-message");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      successMessage.classList.add("show");
+      form.reset();
+    });
+  </script>
+</body>
+</html>
