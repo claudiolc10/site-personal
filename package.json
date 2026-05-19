@@ -1,0 +1,16 @@
+{
+  "name": "rf-training-agendamentos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.4.1",
+    "express": "^4.19.2"
+  }
+}
+

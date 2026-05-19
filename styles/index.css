@@ -1,0 +1,851 @@
+/*
+  index.css
+  ---------
+  Arquivo de estilos do site principal (index.html).
+
+  Observação:
+  - O objetivo deste arquivo é manter o HTML mais limpo.
+  - A regra de organização usada aqui é separar por blocos lógicos:
+    1) variáveis e reset
+    2) layout base
+    3) header/animações
+    4) seções e componentes (hero, cards, depoimentos, contato)
+    5) animações e responsividade
+*/
+
+/* Reset básico: remove margens/paddings padrão e define box-sizing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Variáveis CSS para facilitar ajustes de tema (cores, etc.) */
+:root {
+  --bg: #10100f;
+  --bg-top: #171715;
+  --panel: #1a1a18;
+  --panel-2: #22221f;
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #f4f1e8;
+  --muted: #c5beaf;
+  --accent: #ff5a2c;
+  --accent-2: #d7ff64;
+}
+
+/* Suavidade ao rolar entre âncoras (mantém o comportamento do HTML) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Estilos base do documento */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 38%, #0b0b0a 100%);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Header fixo no topo com efeito ao rolar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(16, 16, 15, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* Classe aplicada via JS quando a página começa a rolar */
+header.scrolled {
+  background: rgba(10, 10, 9, 0.94);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+}
+
+/* =====================================================================
+   ESTILOS (Modal de autenticação)
+   =====================================================================
+   Estes estilos já existiam no HTML original. Não há markup/JS
+   utilizando isso diretamente no index atual, mas mantemos para
+   compatibilidade caso você venha a implementar login no futuro.
+*/
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 9999;
+}
+
+.auth-overlay.show {
+  display: flex;
+}
+
+.auth-modal {
+  width: min(860px, 100%);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.auth-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.auth-title {
+  display: grid;
+  gap: 4px;
+}
+
+.auth-title strong {
+  font-size: 16px;
+  color: #fff;
+}
+
+.auth-title span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.auth-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  font-size: 18px;
+}
+
+.auth-close:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 90, 44, 0.55);
+}
+
+.auth-body {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 0;
+}
+
+.auth-info {
+  padding: 22px;
+  background:
+    radial-gradient(circle at top right, rgba(215, 255, 100, 0.10), transparent 38%),
+    radial-gradient(circle at bottom left, rgba(255, 90, 44, 0.14), transparent 40%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.auth-info h3 {
+  color: #fff;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.auth-info p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.auth-bullets {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.auth-bullet {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.auth-bullet i {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 90, 44, 0.12);
+  border: 1px solid rgba(255, 90, 44, 0.28);
+  color: var(--accent-2);
+  font-style: normal;
+}
+
+.auth-bullet div {
+  display: grid;
+  gap: 2px;
+}
+
+.auth-bullet strong {
+  color: #fff;
+  font-size: 13px;
+}
+
+.auth-bullet span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.auth-panel {
+  padding: 22px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 14px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.auth-tab.active {
+  background: rgba(255, 90, 44, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 90, 44, 0.35);
+}
+
+.auth-tab:hover {
+  transform: translateY(-1px);
+}
+
+form.auth-form {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.auth-grid .full {
+  grid-column: 1 / -1;
+}
+
+.auth-field {
+  display: grid;
+  gap: 8px;
+}
+
+.auth-field label {
+  color: #f1ede3;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.auth-field input {
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-field input::placeholder {
+  color: #9f9889;
+}
+
+.auth-field input:focus {
+  outline: none;
+  border-color: rgba(255, 90, 44, 0.55);
+  box-shadow: 0 0 0 4px rgba(255, 90, 44, 0.12);
+}
+
+.auth-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.auth-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.3s ease;
+}
+
+.auth-btn:hover {
+  background: #ff764f;
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(255, 90, 44, 0.24);
+}
+
+.auth-link {
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.auth-link:hover {
+  color: #fff;
+}
+
+.auth-message {
+  display: none;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 90, 44, 0.28);
+  background: rgba(255, 90, 44, 0.08);
+  color: #fff;
+  font-size: 13px;
+}
+
+.auth-message.show {
+  display: block;
+}
+
+.auth-message.ok {
+  border-color: rgba(184, 255, 106, 0.28);
+  background: rgba(184, 255, 106, 0.08);
+  color: var(--accent-2);
+}
+
+.auth-footer-note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.auth-userbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-userbar .user-name {
+  color: #fff;
+  font-weight: 900;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.auth-userbar button {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 900;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.auth-userbar button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 90, 44, 0.55);
+}
+
+@media (max-width: 900px) {
+  .auth-body {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-info {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .auth-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Layout do nav do header */
+nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--accent-2);
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.links a {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  transform: translateY(0);
+  transition: color 0.4s ease, transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.links a:hover {
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* =====================================================================
+   Hero (capa principal)
+   ===================================================================== */
+.hero {
+  min-height: 560px;
+  padding: 110px 40px 150px;
+
+  /*
+    Fundo com gradiente + imagem.
+    Efeito de "sombra" nas bordas: o gradiente escurece as laterais,
+    ajudando a legibilidade e dando acabamento profissional.
+  */
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 8, 7, 0.96) 0%,
+      rgba(8, 8, 7, 0.72) 35%,
+      rgba(8, 8, 7, 0.55) 55%,
+      rgba(8, 8, 7, 0.72) 70%,
+      rgba(8, 8, 7, 0.96) 100%
+    ),
+    url("../pexels-styves-exantus-7162424-13318591.jpg");
+
+  background-size: cover;
+  background-position: center;
+
+  /* Sombra extra sutil (caso a imagem "vaze"/realce em telas grandes) */
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.45);
+}
+
+.hero-inner {
+  max-width: 1050px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: clamp(42px, 7vw, 78px);
+  font-weight: 900;
+  line-height: 0.98;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  animation: heroRise 0.8s ease forwards;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 19px;
+  max-width: 760px;
+  margin: 0 auto 34px;
+  animation: heroRise 0.8s ease 0.15s both;
+}
+
+@keyframes ctaPulse {
+  0%,
+  100% {
+    box-shadow: 0 14px 34px rgba(255, 90, 44, 0.28);
+  }
+  50% {
+    box-shadow: 0 18px 44px rgba(255, 90, 44, 0.44);
+  }
+}
+
+.btn {
+  display: inline-block;
+  width: fit-content;
+  margin: 0 auto;
+  background: var(--accent);
+  color: #fff;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  animation: heroRise 0.8s ease 0.3s both, ctaPulse 2.8s ease-in-out 1.2s infinite;
+  transform: translateY(0);
+  transition: background 0.35s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease;
+  will-change: transform;
+}
+
+.btn:hover {
+  background: #ff764f;
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 20px 44px rgba(255, 90, 44, 0.4);
+}
+
+/* =====================================================================
+   Estatísticas e seções gerais
+   ===================================================================== */
+.stats {
+  max-width: 900px;
+  margin: -76px auto 0;
+  padding: 0 40px 54px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+section {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 58px 40px;
+}
+
+h2 {
+  color: var(--text);
+  font-size: 30px;
+  font-weight: 900;
+  margin-bottom: 28px;
+}
+
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.surface {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* =====================================================================
+   Animações: reveal (aparecer) e lift (levantar)
+   ===================================================================== */
+.lift {
+  opacity: 0;
+  transform: translateY(36px) scale(0.98);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease, border-color 0.55s ease;
+  will-change: transform;
+}
+
+.lift.ativo {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.lift:hover {
+  transform: translateY(-5px) scale(1.008);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+}
+
+.stat {
+  padding: 26px 24px;
+  text-align: center;
+}
+
+.stat:hover {
+  border-color: rgba(215, 255, 100, 0.35);
+}
+
+.stat:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.stat:nth-child(3) {
+  transition-delay: 0.24s;
+}
+
+.stat .num {
+  display: block;
+  color: var(--accent-2);
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.stat .label {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.card {
+  padding: 26px 22px;
+  min-height: 190px;
+}
+
+.card:hover {
+  border-color: rgba(255, 90, 44, 0.45);
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  background: rgba(255, 90, 44, 0.12);
+  border: 1px solid rgba(255, 90, 44, 0.28);
+  transform: translateY(0) scale(1);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease;
+  will-change: transform;
+}
+
+.card:hover .icon {
+  transform: translateY(-4px) scale(1.06);
+  background: rgba(255, 90, 44, 0.18);
+}
+
+.card h3 {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.depo {
+  padding: 24px 26px;
+  margin-bottom: 16px;
+}
+
+.depo:hover {
+  border-color: rgba(255, 90, 44, 0.35);
+}
+
+.depo:nth-of-type(2) {
+  transition-delay: 0.12s;
+}
+
+.depo:nth-of-type(3) {
+  transition-delay: 0.24s;
+}
+
+.stars {
+  color: var(--accent-2);
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.texto {
+  color: #ded9cf;
+  font-size: 15px;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.nome {
+  display: block;
+  margin-top: 12px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.contato {
+  background:
+    linear-gradient(135deg, rgba(255, 90, 44, 0.2), rgba(215, 255, 100, 0.08)),
+    #171715;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 54px 40px;
+  text-align: center;
+}
+
+.contato p {
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 26px;
+}
+
+.contato-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tag {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  color: #fff;
+  padding: 11px 20px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.tag:hover {
+  border-color: rgba(255, 90, 44, 0.35);
+}
+
+.tag:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.tag:nth-child(3) {
+  transition-delay: 0.24s;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Reveal: quando JS adiciona a classe .ativo em elementos com .reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.ativo {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reduzir animações se o usuário pedir menor movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal,
+  .lift {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 720px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 20px;
+  }
+
+  .links {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .hero {
+    min-height: 520px;
+    padding: 88px 22px 128px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    margin-top: -58px;
+    padding: 0 22px 34px;
+  }
+
+  section {
+    padding: 46px 22px;
+  }
+
+  .contato {
+    padding: 42px 22px;
+  }
+}
+

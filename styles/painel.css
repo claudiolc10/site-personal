@@ -1,0 +1,134 @@
+:root {
+  --bg: #10100f;
+  --panel: #1a1a18;
+  --panel-2: #22221f;
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #f4f1e8;
+  --muted: #c5beaf;
+  --accent: #ff5a2c;
+  --success: #b8ff6a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #171715 0%, var(--bg) 38%, #0b0b0a 100%);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.page {
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  padding: 28px 18px 56px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.brand {
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.back {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+h1 { font-size: 18px; }
+
+.btn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.status {
+  padding: 14px 16px;
+  color: var(--muted);
+}
+
+.list {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.item {
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.item .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .item .row { grid-template-columns: 1fr; }
+}
+
+.k {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.v {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.item .meta {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,90,44,0.30);
+  background: rgba(255,90,44,0.12);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 12px;
+}
+

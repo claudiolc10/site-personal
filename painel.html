@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Painel do personal - Agendamentos RF Training" />
+  <title>Painel | RF Training</title>
+  <link rel="stylesheet" href="styles/painel.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <div class="brand">Painel do Personal</div>
+        <div class="subtitle">Agendamentos recebidos</div>
+      </div>
+      <a class="back" href="index.html">Voltar</a>
+    </header>
+
+    <section class="card">
+      <div class="card-header">
+        <h1>Últimos agendamentos</h1>
+        <button id="refresh-btn" class="btn">Atualizar</button>
+      </div>
+
+      <div id="status" class="status">Carregando...</div>
+
+      <div id="list" class="list" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script src="scripts/painel.js"></script>
+</body>
+</html>
+
